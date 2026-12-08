@@ -71,10 +71,6 @@ data class ParsedBundle(
     private val sessionDir: File,
 ) : Closeable {
 
-    val totalDefaultSizeBytes: Long
-        get() = entries.filter { it.selectedByDefault }.sumOf { it.sizeBytes.coerceAtLeast(0L) } +
-            obbEntries.sumOf { it.sizeBytes.coerceAtLeast(0L) }
-
     fun openEntryStream(entry: ApkEntry): InputStream {
         entry.diskFile?.let { return FileInputStream(it) }
         val zf = zipFile ?: error("ZipFile closed or missing for ${entry.fileName}")

@@ -1,6 +1,11 @@
-# Keep Conscrypt & libadb-android JNI / reflection entrypoints
--keep class org.conscrypt.** { *; }
+# Keep only JNI / reflection entrypoints actually required at runtime
+-keepclassmembers class io.github.muntashirakon.adb.AdbStream {
+    private volatile boolean mPendingClose;
+}
+-keepclasseswithmembers class io.github.muntashirakon.adb.** {
+    native <methods>;
+}
+
 -dontwarn org.conscrypt.**
--keep class io.github.muntashirakon.adb.** { *; }
--dontwarn javax.naming.**
 -dontwarn org.bouncycastle.**
+-dontwarn javax.naming.**

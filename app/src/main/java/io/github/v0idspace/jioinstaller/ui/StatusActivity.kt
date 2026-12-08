@@ -19,10 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
@@ -42,9 +38,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import io.github.v0idspace.jioinstaller.R
 import io.github.v0idspace.jioinstaller.adb.AdbEndpointState
 import io.github.v0idspace.jioinstaller.adb.LocalAdbManager
 import kotlinx.coroutines.launch
@@ -149,7 +147,7 @@ private fun StatusScreen(
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 Icon(
-                                    imageVector = Icons.Filled.GetApp,
+                                    painter = painterResource(R.drawable.ic_download),
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onPrimary,
                                     modifier = Modifier.size(28.dp),
@@ -186,7 +184,7 @@ private fun StatusScreen(
                             }
                             adbState is AdbEndpointState.Connected -> {
                                 Icon(
-                                    imageVector = Icons.Filled.CheckCircle,
+                                    painter = painterResource(R.drawable.ic_check_circle),
                                     contentDescription = "Connected",
                                     tint = MaterialTheme.colorScheme.primary,
                                 )
@@ -205,7 +203,7 @@ private fun StatusScreen(
                             }
                             adbState is AdbEndpointState.Error -> {
                                 Icon(
-                                    imageVector = Icons.Filled.Error,
+                                    painter = painterResource(R.drawable.ic_error),
                                     contentDescription = "Disconnected",
                                     tint = MaterialTheme.colorScheme.error,
                                 )

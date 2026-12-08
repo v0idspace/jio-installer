@@ -12,11 +12,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.bouncycastle.asn1.x500.X500Name
-import org.bouncycastle.cert.jcajce.JcaX509CertificateConverter
-import org.bouncycastle.cert.jcajce.JcaX509v3CertificateBuilder
-import org.bouncycastle.jce.provider.BouncyCastleProvider
-import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.IOException
@@ -330,24 +325,14 @@ class LocalAdbManager private constructor(context: Context) : AbsAdbConnectionMa
             val now = System.currentTimeMillis()
             val notBefore = Date(now - 86_400_000L)
             val notAfter = Date(now + 3650L * 86_400_000L)
-            val owner = X500Name("CN=JioInstaller")
             val serial = BigInteger(64, SecureRandom()).abs().max(BigInteger.ONE)
-
-            val certBuilder = JcaX509v3CertificateBuilder(
-                owner,
-                serial,
-                notBefore,
-                notAfter,
-                owner,
-                kp.public,
+            val cert = SelfSignedX509Generator.generate(
+                keyPair = kp,
+                commonName = "JioInstaller",
+                serialNumber = serial,
+                notBefore = notBefore,
+                notAfter = notAfter,
             )
-            val signer = JcaContentSignerBuilder("SHA256withRSA")
-                .setProvider(BouncyCastleProvider())
-                .build(kp.private)
-            val holder = certBuilder.build(signer)
-            val cert = JcaX509CertificateConverter()
-                .setProvider(BouncyCastleProvider())
-                .getCertificate(holder)
 
             keyFile.writeBytes(kp.private.encoded)
             certFile.writeBytes(cert.encoded)

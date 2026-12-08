@@ -115,7 +115,7 @@ class AdbSessionInstaller(
             }
 
             if (bundle.obbEntries.isNotEmpty()) {
-                installObbs(bundle, bundle.obbEntries, totalBytes, copiedBytes) { phase, written ->
+                installObbs(bundle, bundle.obbEntries, copiedBytes) { phase, written ->
                     onProgress(InstallProgress(phase, written, totalBytes))
                 }
             }
@@ -201,7 +201,6 @@ class AdbSessionInstaller(
     private fun installObbs(
         bundle: ParsedBundle,
         obbs: List<ObbEntry>,
-        totalBytes: Long,
         startBytes: Long,
         onProgress: (String, Long) -> Unit,
     ) {

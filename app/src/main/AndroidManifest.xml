@@ -21,7 +21,6 @@
         android:required="false" />
 
     <application
-        android:name=".JioInstallerApp"
         android:allowBackup="false"
         android:banner="@drawable/ic_tv_banner"
         android:icon="@mipmap/ic_launcher"

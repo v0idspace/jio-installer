@@ -27,13 +27,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Android
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Error
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
@@ -54,10 +47,12 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.github.v0idspace.jioinstaller.R
 import io.github.v0idspace.jioinstaller.apk.ApkEntry
 import io.github.v0idspace.jioinstaller.apk.InstallAction
 import io.github.v0idspace.jioinstaller.apk.ParsedBundle
@@ -150,7 +145,7 @@ private fun AppHeader(bundle: ParsedBundle) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Filled.Android,
+                    painter = painterResource(R.drawable.ic_android),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                     modifier = Modifier.size(32.dp),
@@ -217,7 +212,7 @@ private fun ParseErrorContent(message: String, onClose: () -> Unit) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(
-            imageVector = Icons.Filled.Error,
+            painter = painterResource(R.drawable.ic_error),
             contentDescription = "Error",
             tint = MaterialTheme.colorScheme.error,
             modifier = Modifier.size(32.dp),
@@ -287,7 +282,9 @@ private fun ColumnScope.ReadyContent(
             Text(if (state.showSplits) "Hide splits" else "Choose splits")
             Spacer(Modifier.size(6.dp))
             Icon(
-                imageVector = if (state.showSplits) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                painter = painterResource(
+                    if (state.showSplits) R.drawable.ic_expand_less else R.drawable.ic_expand_more,
+                ),
                 contentDescription = null,
             )
         }
@@ -409,7 +406,9 @@ private fun FinishedContent(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(
-            imageVector = if (state.outcome.success) Icons.Filled.CheckCircle else Icons.Filled.Error,
+            painter = painterResource(
+                if (state.outcome.success) R.drawable.ic_check_circle else R.drawable.ic_error,
+            ),
             contentDescription = if (state.outcome.success) "Success" else "Failed",
             tint = if (state.outcome.success) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error,
             modifier = Modifier.size(28.dp),
@@ -476,7 +475,7 @@ private fun WarningBanner(text: String) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Filled.Warning,
+                painter = painterResource(R.drawable.ic_warning),
                 contentDescription = "Warning",
                 tint = MaterialTheme.colorScheme.onErrorContainer,
             )

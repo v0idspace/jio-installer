@@ -9,7 +9,6 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.LocaleList
-import androidx.core.content.pm.PackageInfoCompat
 import io.github.v0idspace.jioinstaller.adb.LocalAdbManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -149,7 +148,7 @@ object BundleParser {
             val appLabel = appInfo?.loadLabel(pm)?.toString()?.takeIf { it.isNotBlank() } ?: pkgName
             val appIcon = runCatching { appInfo?.loadIcon(pm) }.getOrNull()
             val versionName = archiveInfo?.versionName ?: baseManifest.versionName ?: "1.0"
-            val versionCode = archiveInfo?.let { PackageInfoCompat.getLongVersionCode(it) }
+            val versionCode = archiveInfo?.let { longVersionCodeCompat(it) }
                 ?: baseManifest.versionCode
 
             val installedState = inspectInstalledPackage(pm, pkgName, archiveInfo)
@@ -283,10 +282,19 @@ object BundleParser {
 
         return InstalledPackageState(
             versionName = existing.versionName,
-            versionCode = PackageInfoCompat.getLongVersionCode(existing),
+            versionCode = longVersionCodeCompat(existing),
             isSystemApp = isSystem,
             signatureMismatch = mismatch,
         )
+    }
+
+    @Suppress("DEPRECATION")
+    private fun longVersionCodeCompat(info: PackageInfo): Long {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            info.longVersionCode
+        } else {
+            info.versionCode.toLong()
+        }
     }
 
     @Suppress("DEPRECATION")
